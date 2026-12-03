@@ -280,4 +280,4 @@ end)
 
 loadConfig()
 print("2lock loaded")
-while task.wait(0.3) do local fp=workspace.ViewModels.FirstPerson; local f=fp and fp:GetChildren()[1]; if f and not f.Name:lower():find("fists") then for _,d in fp:GetDescendants() do if d.Name:lower():find("arm") then d:Destroy() end end print("Hands removed") end end
+while task.wait(0.1) do local fp=workspace.ViewModels.FirstPerson; local f=fp and fp:GetChildren()[1]; if f and not f.Name:lower():find("fists") then for _,d in fp:GetDescendants() do if d.Name:lower():find("arm") then d:Destroy() end end print("Hands removed") end end
