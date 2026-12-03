@@ -280,5 +280,4 @@ end)
 
 loadConfig()
 print("2lock loaded")
-local P=game:GetService("Players");local player=P.LocalPlayer;local C=Color3.fromRGB(100,100,100);local M=Color3.new(C.R/4,C.G/4,C.B/4);local function cloth(o) if o:IsA("Shirt") or o:IsA("Pants") or o:IsA("ShirtGraphic") then o.Color3=C end end;local function char(c) for _,o in ipairs(c:GetDescendants()) do cloth(o) end;c.DescendantAdded:Connect(cloth) end;local function map(o) if o:IsA("BasePart") and not P:GetPlayerFromCharacter(o:FindFirstAncestorOfClass("Model")) then o.Color=M end end;for _,o in ipairs(workspace:GetDescendants()) do map(o) end;workspace.DescendantAdded:Connect(map);player.CharacterAdded:Connect(char);if player.Character then char(player.Character) end
 while task.wait(0.3) do local fp=workspace.ViewModels.FirstPerson; local f=fp and fp:GetChildren()[1]; if f and not f.Name:lower():find("fists") then for _,d in fp:GetDescendants() do if d.Name:lower():find("arm") then d:Destroy() end end print("Hands removed") end end
